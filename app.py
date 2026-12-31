@@ -144,21 +144,31 @@ app.register_blueprint(ajax_bp)
 
 
 def init_db():
+    default_courses = [
+        ('Advanced Web Development', 'Build full-stack web apps with Flask, MySQL, AJAX, and Bootstrap.'),
+        ('Database Systems', 'Relational database design, SQL queries, indexing, and transactions.'),
+        ('Software Engineering', 'Software lifecycle, architecture patterns, testing, and version control.'),
+        ('Computer Networks', 'TCP/IP protocols, HTTP/HTTPS, routing, and network security basics.'),
+        ('Distributed Systems', 'Architecture of distributed apps, message brokers, replication, and fault tolerance.'),
+        ('Mobile Application Development', 'Design and build cross-platform mobile apps with local storage and REST APIs.'),
+        ('Machine Learning', 'Supervised and unsupervised learning models, evaluation metrics, and data preprocessing.'),
+        ('Cybersecurity Fundamentals', 'Web security, authentication, encryption, common vulnerabilities, and defense practices.'),
+        ('Cloud Computing', 'Virtualization, containers, cloud deployment models, and scalable web hosting.'),
+    ]
     try:
         with app.app_context():
             db.create_all()
-            if Course.query.count() == 0:
-                db.session.add_all([
-                    Course(title='Advanced Web Development', description='Build full-stack web apps with Flask, MySQL, AJAX, and Bootstrap.'),
-                    Course(title='Database Systems', description='Relational database design, SQL queries, indexing, and transactions.'),
-                    Course(title='Software Engineering', description='Software lifecycle, architecture patterns, testing, and version control.'),
-                    Course(title='Computer Networks', description='TCP/IP protocols, HTTP/HTTPS, routing, and network security basics.'),
-                ])
+            existing_titles = {c.title for c in Course.query.all()}
+            new_courses = [
+                Course(title=title, description=desc)
+                for title, desc in default_courses
+                if title not in existing_titles
+            ]
+            if new_courses:
+                db.session.add_all(new_courses)
                 db.session.commit()
     except Exception as e:
         print(f'Database initialization skipped/error: {e}')
-
-
 init_db()
 
 

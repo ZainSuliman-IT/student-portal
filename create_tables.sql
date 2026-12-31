@@ -31,4 +31,9 @@ INSERT INTO course (title, description) VALUES
 ('Advanced Web Development', 'Build full-stack web apps with Flask, MySQL, AJAX, and Bootstrap.'),
 ('Database Systems', 'Relational database design, SQL queries, indexing, and transactions.'),
 ('Software Engineering', 'Software lifecycle, architecture patterns, testing, and version control.'),
-('Computer Networks', 'TCP/IP protocols, HTTP/HTTPS, routing, and network security basics.');
+('Computer Networks', 'TCP/IP protocols, HTTP/HTTPS, routing, and network security basics.'),
+('Distributed Systems', 'Architecture of distributed apps, message brokers, replication, and fault tolerance.'),
+('Mobile Application Development', 'Design and build cross-platform mobile apps with local storage and REST APIs.'),
+('Machine Learning', 'Supervised and unsupervised learning models, evaluation metrics, and data preprocessing.'),
+('Cybersecurity Fundamentals', 'Web security, authentication, encryption, common vulnerabilities, and defense practices.'),
+('Cloud Computing', 'Virtualization, containers, cloud deployment models, and scalable web hosting.');
