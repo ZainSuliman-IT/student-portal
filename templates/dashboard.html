@@ -1,0 +1,84 @@
+{% extends "layout.html" %}
+{% block title %}Dashboard - Student Portal{% endblock %}
+{% block navbar %}{% endblock %}
+{% block flashes %}{% endblock %}
+
+{% block content %}
+<nav class="sidebar active">
+    <div class="logo-menu">
+        <h1 class="dash-logo">Student Portal</h1>
+        <i class='bx bx-menu menu-btn'></i>
+    </div>
+
+    <ul class="list">
+        <li class="item active">
+            <a href="{{ url_for('dashboard') }}">
+                <i class='bx bxs-dashboard'></i>
+                <span>Dashboard</span>
+            </a>
+        </li>
+        <li class="item">
+            <a href="{{ url_for('courses') }}">
+                <i class='bx bxs-grid-alt'></i>
+                <span>Courses</span>
+            </a>
+        </li>
+        <li class="item">
+            <a href="{{ url_for('index') }}">
+                <i class='bx bxs-home'></i>
+                <span>Home</span>
+            </a>
+        </li>
+    </ul>
+</nav>
+
+<div class="dashboard-main">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4 pb-3 border-bottom">
+        <div>
+            <div class="welcome-message">Welcome, {{ student.name }}!</div>
+            <small class="text-muted">{{ student.email }}</small>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+            <button id="theme-toggle" class="btn btn-outline-secondary btn-sm" type="button">
+                <i class='bx bx-moon'></i> Dark Mode
+            </button>
+            <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+        </div>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }} alert-dismissible fade show">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="mb-0">Your Enrolled Courses</h3>
+        <a href="{{ url_for('courses') }}" class="btn btn-orange btn-sm">Browse More Courses</a>
+    </div>
+
+    {% if enrolled_courses %}
+        <div class="row g-3">
+            {% for course, enrolled_at in enrolled_courses %}
+                <div class="col-md-4">
+                    <div class="course-card">
+                        <div class="course-title">{{ course.title }}</div>
+                        <p class="text-muted small mb-2">{{ course.description }}</p>
+                        <small class="text-muted">Enrolled: {{ enrolled_at.strftime('%Y-%m-%d %H:%M') }}</small>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="course-card text-center py-4">
+            <p class="text-muted mb-2">You are not enrolled in any courses yet.</p>
+            <a href="{{ url_for('courses') }}" class="btn btn-orange btn-sm">Explore Courses</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

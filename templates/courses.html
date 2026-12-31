@@ -1,0 +1,110 @@
+{% extends "layout.html" %}
+{% block title %}Courses - Student Portal{% endblock %}
+
+{% block content %}
+<div class="container pb-5">
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+        <h2 class="fw-bold mb-0">Available Courses</h2>
+        {% if session.get('user_id') %}
+            <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary btn-sm">View My Enrolled Courses</a>
+        {% endif %}
+    </div>
+
+    <div id="enroll-alert"></div>
+
+    <div id="courses-container" class="row g-4">
+        <div class="col-12 text-muted">Loading courses...</div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const enrolledIds = {{ enrolled_ids | tojson }};
+    const isLoggedIn = {{ 'true' if session.get('user_id') else 'false' }};
+
+    function showAlert(message, type) {
+        $('#enroll-alert').html(`
+            <div class="alert alert-${type} alert-dismissible fade show" role="alert">
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        `);
+    }
+
+    function escapeHtml(text) {
+        return $('<div>').text(text || '').html();
+    }
+
+    $(document).ready(function () {
+        $.get('/api/courses', function (courses) {
+            const container = $('#courses-container');
+            container.empty();
+
+            if (!courses.length) {
+                container.html('<div class="col-12 text-muted">No courses available right now.</div>');
+                return;
+            }
+
+            courses.forEach(function (course) {
+                const alreadyEnrolled = enrolledIds.includes(course.id);
+                const btnHtml = alreadyEnrolled
+                    ? `<button class="btn btn-success btn-sm w-100" disabled><i class='bx bx-check'></i> Enrolled</button>`
+                    : `<button class="btn btn-orange btn-sm w-100 enroll-btn" data-course-id="${course.id}">Enroll Now</button>`;
+
+                container.append(`
+                    <div class="col-md-4">
+                        <div class="course-card d-flex flex-column justify-content-between">
+                            <div>
+                                <div class="course-title">${escapeHtml(course.title)}</div>
+                                <p class="text-muted small mb-3">${escapeHtml(course.description)}</p>
+                            </div>
+                            ${btnHtml}
+                        </div>
+                    </div>
+                `);
+            });
+        }).fail(function () {
+            $('#courses-container').html('<div class="col-12 text-danger">Failed to load courses.</div>');
+        });
+
+        $(document).on('click', '.enroll-btn', function () {
+            const btn = $(this);
+            const courseId = Number(btn.data('course-id'));
+
+            if (!isLoggedIn) {
+                showAlert('Please <a href="/login" class="alert-link">log in</a> first to enroll in courses.', 'warning');
+                return;
+            }
+
+            btn.prop('disabled', true).text('Enrolling...');
+
+            $.post({
+                url: '/ajax/enroll',
+                contentType: 'application/json',
+                data: JSON.stringify({ course_id: courseId }),
+                success: function (response) {
+                    showAlert(escapeHtml(response.message), 'success');
+                    btn.removeClass('btn-orange enroll-btn')
+                       .addClass('btn-success')
+                       .html("<i class='bx bx-check'></i> Enrolled");
+                    enrolledIds.push(courseId);
+                },
+                error: function (xhr) {
+                    const msg = (xhr.responseJSON && xhr.responseJSON.message)
+                        ? xhr.responseJSON.message
+                        : 'An error occurred while enrolling.';
+                    showAlert(escapeHtml(msg), xhr.status === 409 ? 'info' : 'danger');
+                    if (xhr.status === 409) {
+                        btn.removeClass('btn-orange enroll-btn')
+                           .addClass('btn-success')
+                           .html("<i class='bx bx-check'></i> Enrolled");
+                    } else {
+                        btn.prop('disabled', false).text('Enroll Now');
+                    }
+                }
+            });
+        });
+    });
+</script>
+{% endblock %}

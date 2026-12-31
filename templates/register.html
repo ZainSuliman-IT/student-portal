@@ -1,0 +1,60 @@
+{% extends "layout.html" %}
+{% block title %}Register - Student Portal{% endblock %}
+{% block flashes %}{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+    <div class="auth-photo sign-photo">
+        <h1>
+            the only way to <span>do great work</span> is to<br>
+            <span>love what you do</span>
+        </h1>
+    </div>
+
+    <div class="auth-panel">
+        <h1>sign up</h1>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} mb-0">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" novalidate>
+            {{ form.hidden_tag() }}
+
+            <div class="input-box">
+                {{ form.name(placeholder="Full Name") }}
+                <i class='bx bx-user'></i>
+                {% for error in form.name.errors %}
+                    <div class="text-danger small mt-1">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="input-box">
+                {{ form.email(placeholder="Your Email") }}
+                <i class='bx bxs-envelope'></i>
+                {% for error in form.email.errors %}
+                    <div class="text-danger small mt-1">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="input-box">
+                {{ form.password(placeholder="Password (min 6 chars)") }}
+                <i class='bx bxs-lock-alt'></i>
+                {% for error in form.password.errors %}
+                    <div class="text-danger small mt-1">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <button class="auth-btn mt-2" type="submit">Register</button>
+        </form>
+
+        <p class="mb-0 text-muted">
+            Already have an account? <a href="{{ url_for('login') }}">Log in</a>
+        </p>
+    </div>
+</section>
+{% endblock %}

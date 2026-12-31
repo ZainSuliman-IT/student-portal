@@ -1,0 +1,67 @@
+{% extends "layout.html" %}
+{% block title %}Student Portal{% endblock %}
+{% block flashes %}{% endblock %}
+
+{% block content %}
+<section class="hero-section text-center">
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} alert-dismissible fade show mx-auto" style="max-width: 600px;">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <h1 class="display-4 fw-bold">Welcome to Student Portal</h1>
+        <p class="lead">Your gateway to knowledge and skill development</p>
+        <div class="mt-4 d-flex justify-content-center gap-2 flex-wrap">
+            {% if session.get('user_id') %}
+                <a href="{{ url_for('dashboard') }}" class="btn btn-orange btn-lg">My Dashboard</a>
+            {% else %}
+                <a href="{{ url_for('register') }}" class="btn btn-orange btn-lg">Get Started</a>
+            {% endif %}
+            <a href="{{ url_for('courses') }}" class="btn btn-outline-light btn-lg">Browse Courses</a>
+        </div>
+    </div>
+</section>
+
+<section class="container py-5">
+    <div class="card shadow-sm">
+        <div class="card-header fw-bold">
+            Project Team Members (SVU - AWD)
+        </div>
+        <div class="card-body">
+            <table class="table table-striped mb-0">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Student Name</th>
+                        <th>Student ID</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>Marah Swidan</td>
+                        <td>401463</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Zain Suliman</td>
+                        <td>331007</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Soha Mustafa</td>
+                        <td>student_id_1</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+{% endblock %}
