@@ -358,3 +358,11 @@ body.dark-mode .table {
     --bs-table-striped-color: #e9ecef;
     border-color: #343a40;
 }
+
+body.dark-mode .text-muted {
+    color: #c7cdd4 !important;
+}
+
+body.dark-mode .input-box input::placeholder {
+    color: #adb5bd;
+}
