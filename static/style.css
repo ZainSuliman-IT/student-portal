@@ -202,9 +202,13 @@ body {
 .sidebar .logo-menu {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     height: 4.5rem;
     padding: 0 0.4rem;
+}
+
+.sidebar.active .logo-menu {
+    justify-content: space-between;
 }
 
 .sidebar .dash-logo {
@@ -213,14 +217,16 @@ body {
     color: var(--plum-dark);
     white-space: nowrap;
     opacity: 0;
+    width: 0;
+    overflow: hidden;
     transition: opacity 0.25s;
     margin: 0;
 }
 
 .sidebar.active .dash-logo {
     opacity: 1;
+    width: auto;
 }
-
 .sidebar .menu-btn {
     font-size: 1.7rem;
     color: var(--plum-dark);
