@@ -372,3 +372,25 @@ body.dark-mode .text-muted {
 body.dark-mode .input-box input::placeholder {
     color: #adb5bd;
 }
+
+.course-card {
+    overflow-wrap: break-word;
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 4.2rem;
+        padding: 0.5rem 0.5rem;
+    }
+
+    .sidebar.active {
+        width: 15rem;
+        z-index: 1050;
+    }
+
+    .dashboard-main,
+    .sidebar.active ~ .dashboard-main {
+        margin-left: 4.2rem;
+        padding: 1rem;
+    }
+}

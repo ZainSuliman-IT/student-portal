@@ -41,6 +41,9 @@ document.addEventListener('DOMContentLoaded', function () {
     const sidebar = document.querySelector('.sidebar');
     const menuBtn = document.querySelector('.menu-btn');
     if (sidebar && menuBtn) {
+        if (window.innerWidth <= 768) {
+            sidebar.classList.remove('active');
+        }
         menuBtn.addEventListener('click', () => {
             sidebar.classList.toggle('active');
         });
